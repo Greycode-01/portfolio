@@ -20,45 +20,10 @@ function cardHTML(c){
 }
 var home = document.querySelector('[data-cases="home"]');
 if(home){
-  if(!CASES.length){ home.hidden = true; }
+  if(CASES.length < 2){ home.hidden = true; }
   else {
-    home.className = 'cs-cards cs-solo reveal in-view';
-    var cur = 0;   // the first entry in assets/case-studies.js is the one shown first
-    home.innerHTML = cardHTML(CASES[0]);
-    var more = document.createElement('div'); more.className = 'cs-more reveal in-view';
-    var PREV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-    var multi = CASES.length > 1;
-    more.innerHTML = (multi ? '<div class="cs-pager" role="group" aria-label="Browse case studies">' +
-        '<button type="button" class="cs-nav cs-prev" aria-label="Previous case study">' + PREV + '<span>Previous</span></button>' +
-        '<span class="cs-count" aria-live="polite"></span>' +
-        '<button type="button" class="cs-nav cs-next" aria-label="Next case study"><span>Next</span>' + ARROW + '</button></div>' : '') +
-      '<a class="cs-morelink sound-click" href="/case-studies">Read other case studies ' + ARROW + '</a>';
-    home.parentNode.insertBefore(more, home.nextSibling);
-    var countEl = more.querySelector('.cs-count');
-    function paint(){ if(countEl) countEl.textContent = (cur + 1) + ' / ' + CASES.length; }
-    paint();
-    var swapping = false;
-    function go(step){
-      if(!multi || swapping) return;
-      swapping = true; cur = (cur + step + CASES.length) % CASES.length;
-      var dir = step > 0 ? 'cs-out-l' : 'cs-out-r';
-      home.classList.add(dir);
-      setTimeout(function(){
-        home.innerHTML = cardHTML(CASES[cur]); paint();
-        home.classList.remove(dir); home.classList.add(step > 0 ? 'cs-in-r' : 'cs-in-l');
-        setTimeout(function(){ home.classList.remove('cs-in-r', 'cs-in-l'); swapping = false; }, 260);
-      }, 180);
-    }
-    if(multi){
-      more.querySelector('.cs-prev').addEventListener('click', function(){ go(-1); });
-      more.querySelector('.cs-next').addEventListener('click', function(){ go(1); });
-      var x0 = null, y0 = 0;
-      home.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true });
-      home.addEventListener('touchend', function(e){
-        if(x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-        if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){ go(dx < 0 ? 1 : -1); }
-      }, { passive:true });
-    }
+    home.className = 'cs-more cs-after-book reveal in-view';
+    home.innerHTML = '<a class="cs-morelink sound-click" href="/case-studies">View all case studies ' + ARROW + '</a><span>' + CASES.length + ' in total</span>';
   }
 }
 var all = document.querySelector('[data-cases="all"]');

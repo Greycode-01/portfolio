@@ -60,7 +60,7 @@ function draw(now){
 
 var rect = null;
 function local(e){ rect = hero.getBoundingClientRect(); return { x:e.clientX - rect.left, y:e.clientY - rect.top }; }
-function isUi(t){ return t.closest && t.closest('a, button, input, textarea, label, .code-window, .hero-status, .hero-eyebrow, h1, .lede, .hero-service-chip, .hero-hint'); }
+function isUi(t){ return t.closest && t.closest('a, button, input, textarea, label, .code-window, .hero-eyebrow, h1, .lede, .hero-side, .hero-stage, .hero-hint'); }
 var lastCell = -1;
 hero.addEventListener('pointermove', function(e){
   if(e.pointerType !== 'mouse') return;
@@ -78,4 +78,64 @@ hero.addEventListener('pointerdown', function(e){
 if('IntersectionObserver' in window){
   new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(!visible && raf){ cancelAnimationFrame(raf); raf = 0; } else if(visible){ kick(); } }).observe(hero);
 }
+})();
+
+/* hero work strip: free sideways scroll (trackpad, touch, or hold and drag with the mouse) */
+(function(){
+  var tr=document.getElementById('hsTrack');
+  if(!tr) return;
+  var down=false, moved=false, sx=0, sl=0, lastX=0, lastT=0, vel=0, raf=0;
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
+  function glide(){
+    vel *= 0.94; tr.scrollLeft -= vel;
+    if(Math.abs(vel) > 0.4){ raf = requestAnimationFrame(glide); } else { raf = 0; }
+  }
+  tr.addEventListener('pointerdown', function(e){
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    stop(); down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; lastX = e.clientX; lastT = performance.now(); vel = 0;
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!down) return;
+    var dx = e.clientX - sx;
+    if(!moved && Math.abs(dx) > 5){ moved = true; tr.classList.add('dragging'); }
+    if(!moved) return;
+    tr.scrollLeft = sl - dx;
+    var now = performance.now(), dt = Math.max(1, now - lastT);
+    vel = (e.clientX - lastX) / dt * 16; lastX = e.clientX; lastT = now;
+  });
+  function up(){
+    if(!down) return; down = false; tr.classList.remove('dragging');
+    if(moved && Math.abs(vel) > 1){ raf = requestAnimationFrame(glide); }
+  }
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  tr.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  tr.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  tr.addEventListener('wheel', stop, { passive:true });
+
+  /* arc: cards follow a circle, so the one in the middle sits high, bigger and upright,
+     and the ones further out sink and lean away like the top of a wheel */
+  var cards = Array.prototype.slice.call(tr.querySelectorAll('.hs-card')), ticking = false;
+  function arc(){
+    ticking = false;
+    var r = tr.getBoundingClientRect(), W = r.width, mid = r.left + W / 2, R = W * 1.25;
+    cards.forEach(function(c){
+      var b = c.getBoundingClientRect(), cw = c.offsetWidth;
+      var dx = (b.left + b.width / 2) - mid;              /* distance to the middle, scale-free enough */
+      var x = Math.max(-R * 0.95, Math.min(R * 0.95, dx));
+      var drop = R - Math.sqrt(R * R - x * x);
+      var rot = Math.asin(x / R) * 180 / Math.PI * 0.3;
+      var near = Math.max(0, 1 - Math.abs(dx) / (cw * 0.95));
+      var sc = 1 + 0.22 * near;
+      c.style.transform = 'translateY(' + drop.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      c.style.zIndex = String(Math.round(near * 10));
+    });
+  }
+  function queue(){ if(!ticking){ ticking = true; requestAnimationFrame(arc); } }
+  tr.addEventListener('scroll', queue, { passive:true });
+  window.addEventListener('resize', function(){ place(); queue(); });
+  /* start with the second card in the middle, as before */
+  function place(){ if(!tr.dataset.placed){ var step = cards[0].offsetWidth + (parseFloat(getComputedStyle(tr).columnGap) || 0); tr.scrollLeft = step; tr.dataset.placed = '1'; } }
+  place(); arc();
+  window.addEventListener('load', function(){ queue(); });
 })();

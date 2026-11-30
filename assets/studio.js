@@ -59,7 +59,7 @@ try{ LOGOS = JSON.parse($('gcLogos').textContent); }catch(e){}
       '<h3 class="bk-h">' + esc(p.title) + '</h3><p class="bk-tagline">' + esc(p.tagline) + '</p>' +
       (p.focus ? '<p class="bk-focus">' + esc(p.focus) + '</p>' : '') +
       '<div class="bk-tags">' + (p.tags || []).map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
-      '<div class="bk-actions"><a class="bk-open" href="#p/' + esc(p.slug) + '">Read the story ' + ARROW + '</a>' +
+      '<div class="bk-actions"><a class="bk-open" href="' + (p.case ? '/work/' + esc(p.case) : '#p/' + esc(p.slug)) + '">' + (p.case ? 'Read case study ' : 'Read the story ') + ARROW + '</a>' +
       (p.url ? '<a class="bk-visit" href="' + esc(p.url) + '" target="_blank" rel="noopener">Visit site ' + OUT + '</a>' : '') + '</div>' +
       '<span class="bk-no">' + (i * 2 + 2) + '</span>';
   }
