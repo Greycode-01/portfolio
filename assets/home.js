@@ -113,6 +113,40 @@ if('IntersectionObserver' in window){
   tr.addEventListener('dragstart', function(e){ e.preventDefault(); });
   tr.addEventListener('wheel', stop, { passive:true });
 
+  /* slow drift: the strip moves by itself, stops while someone touches it, and carries on after a pause */
+  var wrap = tr.parentNode, drift = !reduce2(), SPEED = 26, dir = 1, pos = tr.scrollLeft, held = 0, resumeAt = 0, last = 0, visible = true, running = false;
+  function reduce2(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function hold(ms){ held = 1; resumeAt = performance.now() + (ms || 0); }
+  function sync(){ pos = tr.scrollLeft; }
+  function frame(t){
+    running = false;
+    if(!drift) return;
+    var dt = last ? Math.min(64, t - last) : 16; last = t;
+    if(visible && !document.hidden && !down && !raf && (!held || t >= resumeAt)){
+      if(held){ held = 0; sync(); }
+      var max = tr.scrollWidth - tr.clientWidth;
+      pos += dir * SPEED * dt / 1000;
+      if(pos >= max){ pos = max; dir = -1; } else if(pos <= 0){ pos = 0; dir = 1; }
+      tr.scrollLeft = pos;
+    } else { last = 0; }
+    start();
+  }
+  function start(){ if(!running && drift){ running = true; requestAnimationFrame(frame); } }
+  wrap.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ hold(1e12); } });
+  wrap.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ hold(1800); } });
+  wrap.addEventListener('touchstart', function(){ hold(1e12); }, { passive:true });
+  wrap.addEventListener('touchend', function(){ hold(2500); }, { passive:true });
+  wrap.addEventListener('touchcancel', function(){ hold(2500); }, { passive:true });
+  wrap.addEventListener('wheel', function(){ hold(2500); }, { passive:true });
+  wrap.addEventListener('focusin', function(){ hold(1e12); });
+  wrap.addEventListener('focusout', function(){ hold(1800); });
+  window.addEventListener('pointerup', function(){ if(held && !wrap.matches(':hover')){ hold(1800); } });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible = en[0].isIntersecting; if(visible){ sync(); last = 0; start(); } }, { threshold:0.15 }).observe(wrap); }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ sync(); last = 0; start(); } });
+  tr.addEventListener('pointerdown', function(){ stop(); });
+  tr.addEventListener('scroll', function(){ if(Math.abs(tr.scrollLeft - pos) > 2){ pos = tr.scrollLeft; } }, { passive:true });
+  start();
+
   /* arc: cards follow a circle, so the one in the middle sits high, bigger and upright,
      and the ones further out sink and lean away like the top of a wheel */
   var cards = Array.prototype.slice.call(tr.querySelectorAll('.hs-card')), ticking = false;

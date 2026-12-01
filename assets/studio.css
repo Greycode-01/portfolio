@@ -514,3 +514,15 @@
 @media(max-width:480px){#home .hero-actions .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#home .hs-card{transition:none}}
 .cs-after-book{margin:36px 0 0 !important;justify-content:center}
+
+/* ===== button states: a clear colour change on hover, keyboard focus and press ===== */
+.btn.magnetic{transition:transform .18s ease,background-color .22s ease,color .22s ease,border-color .22s ease}
+.btn.btn-primary:hover,.btn.btn-primary:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--off-white)}
+.btn.btn-primary:active{background:#C58A08;border-color:#C58A08;color:#171717}
+.btn.btn-ghost:hover,.btn.btn-ghost:focus-visible{background:var(--blue);border-color:var(--blue);color:#171717}
+.btn.btn-ghost:active{background:var(--blue-bright);border-color:var(--blue-bright);color:#171717}
+#siteHeader nav.links a.nav-cta:hover,#siteHeader nav.links a.nav-cta:focus-visible{background:var(--ink) !important;border-color:var(--ink) !important;color:var(--off-white) !important}
+#siteHeader nav.links a.nav-cta:active{background:#C58A08 !important;border-color:#C58A08 !important;color:#171717 !important}
+.btn.btn-primary::before{display:none}
+.btn-resume:hover,.btn-resume:focus-visible{background:var(--blue);border-color:var(--blue);color:#171717}
+.cs-morelink:hover,.cs-morelink:focus-visible{background:var(--blue);border-color:var(--blue);color:#171717}
