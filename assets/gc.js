@@ -416,3 +416,41 @@ if(doc.readyState === 'loading'){ doc.addEventListener('DOMContentLoaded', boot)
   }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();
+
+/* ---------- clean section links: /services instead of /#services ---------- */
+(function(){
+  var doc = document;
+  var MAP = { '/': 'home', '/our-work': 'work', '/services': 'services', '/websites': 'websites', '/logos': 'logos', '/brand-work': 'brand', '/video-editing': 'video', '/contact': 'contact', '/our-team': 'team' };
+  var REV = {}; Object.keys(MAP).forEach(function(k){ REV[MAP[k]] = k; });
+  var live = /greycreatives|localhost|127\.0\.0\.1/.test(location.hostname);
+  function norm(p){ p = String(p || '/').replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''); return p.length > 1 ? p.replace(/\/+$/, '') : '/'; }
+  function target(a){
+    var h = a.getAttribute('href'); if(!h) return null;
+    var m = /^#([a-z]+)$/.exec(h); if(m && REV[m[1]] && doc.getElementById(m[1])){ return { id:m[1], path:REV[m[1]] }; }
+    var u; try{ u = new URL(h, location.href); }catch(e){ return null; }
+    if(u.origin !== location.origin || u.hash) return null;
+    var path = norm(u.pathname), id = MAP[path];
+    return (id && doc.getElementById(id)) ? { id:id, path:path } : null;
+  }
+  function go(id, smooth){
+    var t = doc.getElementById(id); if(!t) return;
+    if(id === 'home'){ window.scrollTo({ top:0, behavior:smooth ? 'smooth' : 'auto' }); }
+    else { t.scrollIntoView({ behavior:smooth ? 'smooth' : 'auto', block:'start' }); }
+  }
+  doc.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a'); if(!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    var t = target(a); if(!t) return;
+    e.preventDefault(); go(t.id, true);
+    if(live){ try{ if(norm(location.pathname) !== t.path){ history.pushState(null, '', t.path); } }catch(x){} }
+  });
+  window.addEventListener('popstate', function(){ var id = MAP[norm(location.pathname)]; if(id && doc.getElementById(id)){ go(id, true); } });
+  // arriving on /services (or an old /#services link): land on the section and keep the address clean
+  function land(){
+    var pth = norm(location.pathname), id = pth === '/' ? null : MAP[pth], h = /^#([a-z]+)$/.exec(location.hash);
+    if(!id && h && REV[h[1]] && doc.getElementById(h[1]) && doc.getElementById('home')){ id = h[1]; if(live){ try{ history.replaceState(null, '', REV[id]); }catch(x){} } }
+    if(!id || !doc.getElementById(id)) return;
+    [150, 700, 1600].forEach(function(ms){ setTimeout(function(){ go(id, false); }, ms); });
+  }
+  if(doc.readyState === 'complete'){ land(); } else { window.addEventListener('load', land); }
+})();

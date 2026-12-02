@@ -1,6 +1,41 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/work/:slug", "destination": "/work.html" }
+    {
+      "source": "/work/:slug",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/our-work",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/websites",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/logos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brand-work",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/video-editing",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/our-team",
+      "destination": "/team.html"
+    }
   ]
 }

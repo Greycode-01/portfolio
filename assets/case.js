@@ -38,7 +38,7 @@ if(!root) return;
 var qs = /[?&]c=([\w-]+)/.exec(location.search);
 var slug = qs ? qs[1] : decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop() || '').replace(/\.html$/, '');
 var idx = -1; CASES.forEach(function(c, i){ if(c.slug === slug) idx = i; });
-if(idx < 0){ location.replace('/#work'); return; }
+if(idx < 0){ location.replace('/our-work'); return; }
 var c = CASES[idx];
 
 function setMeta(sel, attr, val){ var el = document.querySelector(sel); if(el){ el.setAttribute(attr, val); } }
@@ -80,7 +80,7 @@ var nxt = CASES.length > 1 ? CASES[(idx + 1) % CASES.length] : null;
 var prv = CASES.length > 2 ? CASES[(idx - 1 + CASES.length) % CASES.length] : null;
 var ARROWL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 out += '<section class="cs-next"><div class="wrap reveal in-view"><div class="cs-next-in"><div><span class="kicker">Next step</span><h2>Have a project in mind?</h2></div>' +
-  '<div class="cs-next-actions"><a class="pf-visit sound-click" href="/#contact">Start a project ' + ARROW + '</a>' +
+  '<div class="cs-next-actions"><a class="pf-visit sound-click" href="/contact">Start a project ' + ARROW + '</a>' +
   (prv ? '<a class="cs-nextlink cs-prevlink" href="/work/' + esc(prv.slug) + '"><small>Previous case study</small><span class="cs-row">' + ARROWL + esc(prv.name) + '</span></a>' : '') +
   (nxt ? '<a class="cs-nextlink" href="/work/' + esc(nxt.slug) + '"><small>Next case study</small><span class="cs-row">' + esc(nxt.name) + ARROW + '</span></a>' : '') + '</div></div></div></section>';
 root.innerHTML = out;
