@@ -526,3 +526,63 @@
 .btn.btn-primary::before{display:none}
 .btn-resume:hover,.btn-resume:focus-visible{background:var(--blue);border-color:var(--blue);color:#171717}
 .cs-morelink:hover,.cs-morelink:focus-visible{background:var(--blue);border-color:var(--blue);color:#171717}
+
+/* ---------- navigation dropdowns (Website Design, Branding, About) ---------- */
+.anchor-pt{display:block;height:0;scroll-margin-top:96px}
+.team-hero#about{scroll-margin-top:0}
+#siteHeader .nav-dd{position:relative;display:inline-flex;align-items:center}
+#siteHeader .dd-toggle{display:none}
+#siteHeader .dd-menu{display:none}
+@media (min-width:861px){
+  #siteHeader nav.links .nav-parent{padding-right:8px !important}
+  #siteHeader .dd-chev{width:11px;height:11px;margin-left:1px;opacity:.7;transition:transform .2s ease}
+  #siteHeader nav.links.nav-icons-x .dd-chev{display:none}
+  #siteHeader .nav-dd:hover>a.nav-parent,#siteHeader .nav-dd.open>a.nav-parent,#siteHeader .nav-dd:focus-within>a.nav-parent{background:var(--ink);color:var(--off-white) !important}
+  #siteHeader .nav-dd:hover .dd-chev,#siteHeader .nav-dd.open .dd-chev,#siteHeader .nav-dd:focus-within .dd-chev{transform:rotate(180deg)}
+  #siteHeader .dd-menu{
+    display:block;position:absolute;top:calc(100% + 12px);left:50%;z-index:60;min-width:250px;padding:8px;
+    background:var(--off-white);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 50px -18px rgba(0,0,0,.28);
+    opacity:0;visibility:hidden;transform:translate(-50%,-6px);pointer-events:none;
+    transition:opacity .18s ease,transform .22s cubic-bezier(.3,.8,.3,1),visibility .18s;
+  }
+  #siteHeader .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  #siteHeader .nav-dd:hover .dd-menu,#siteHeader .nav-dd.open .dd-menu,#siteHeader .nav-dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .18s ease,transform .22s cubic-bezier(.3,.8,.3,1),visibility 0s}
+  #siteHeader nav.links .dd-menu a{
+    display:flex !important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:auto !important;
+    padding:10px 14px !important;border-radius:13px;background:transparent;color:var(--ink) !important;font-size:.9rem;line-height:1.25;white-space:nowrap;
+  }
+  #siteHeader nav.links .dd-menu a b{font-weight:600;font-size:.9rem}
+  #siteHeader nav.links .dd-menu a small{font:500 .75rem var(--ff-body);color:var(--grey-500);opacity:1}
+  #siteHeader nav.links .dd-menu a:hover,#siteHeader nav.links .dd-menu a:focus-visible{background:var(--ink);color:var(--off-white) !important}
+  #siteHeader nav.links .dd-menu a:hover small,#siteHeader nav.links .dd-menu a:focus-visible small{color:var(--off-white);opacity:.75}
+  #siteHeader nav.links .dd-menu a.dd-all{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 13px 13px;padding-top:12px !important}
+  #siteHeader nav.links .dd-menu a.dd-all b{color:var(--blue-text)}
+  #siteHeader nav.links .dd-menu a.dd-all:hover b,#siteHeader nav.links .dd-menu a.dd-all:focus-visible b{color:var(--off-white)}
+  #siteHeader .nav-dd .dd-toggle{display:none}
+}
+/* touch laptops/tablets wider than 860px have no hover: show a small tap target for the submenu */
+@media (min-width:861px) and (hover:none){
+  #siteHeader .nav-dd .dd-toggle{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:-4px;border:0;border-radius:50%;background:transparent;color:var(--grey-700);cursor:pointer}
+  #siteHeader .nav-dd .dd-toggle .dd-chev{margin:0}
+  #siteHeader .nav-dd:hover .dd-menu{opacity:0;visibility:hidden;pointer-events:none}
+  #siteHeader .nav-dd.open .dd-menu{opacity:1;visibility:visible;pointer-events:auto}
+  #siteHeader nav.links .nav-parent .dd-chev{display:none}
+}
+@media (max-width:860px){
+  #siteHeader .nav-dd{display:flex;flex-wrap:wrap;align-items:center;width:100%}
+  #siteHeader nav.links .nav-parent{flex:1 1 auto}
+  #siteHeader nav.links .nav-parent .dd-chev{display:none}
+  #siteHeader .nav-dd .dd-toggle{
+    display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;margin-left:auto;border-radius:50%;
+    border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s
+  }
+  #siteHeader .nav-dd .dd-toggle .dd-chev{width:14px;height:14px;transition:transform .2s ease}
+  #siteHeader .nav-dd.open .dd-toggle{background:var(--ink);color:var(--off-white);border-color:var(--ink)}
+  #siteHeader .nav-dd.open .dd-toggle .dd-chev{transform:rotate(180deg)}
+  #siteHeader .dd-menu{flex:0 0 100%;margin:12px 0 4px 6px;padding:2px 0 2px 16px;border-left:2px solid var(--line);flex-direction:column;gap:2px}
+  #siteHeader .nav-dd.open .dd-menu{display:flex}
+  #siteHeader nav.links .dd-menu a{display:block;padding:10px 0;font-size:.95rem;color:var(--grey-700)}
+  #siteHeader nav.links .dd-menu a b{font-weight:600;color:var(--ink)}
+  #siteHeader nav.links .dd-menu a small{display:none}
+  #siteHeader nav.links .dd-menu a.dd-all b{color:var(--blue-text)}
+}

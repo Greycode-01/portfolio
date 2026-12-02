@@ -674,15 +674,39 @@
 <header id="siteHeader">
   <nav class="links" id="navLinks">
       <a href="/" class="nav-link">Home</a>
-    <a href="/#work" class="nav-link">Work</a>
-    <a href="/#services" class="nav-link">Services</a>
-    <a href="/branding-work" class="nav-link">Branding</a>
-    <a href="/#logos" class="nav-link">Logos</a>
-    <a href="/reviews" class="nav-link">Reviews</a>
-    <a href="/team" class="nav-link">Team</a>
-    <a href="assets/Israel_Timilehin_Resume.pdf" download="Israel_Timilehin_Resume.pdf" class="nav-link nav-resume">Resume</a>
-    <a href="/#contact" class="nav-cta nav-link">Start a project</a>
-  </nav>
+      <a href="/#work" class="nav-link active-link" data-sec="work">Work</a>
+      <div class="nav-dd">
+        <a href="/#services" class="nav-link nav-parent" data-sec="services stack">Website Design</a>
+        <button type="button" class="dd-toggle" aria-label="Show Website Design menu" aria-expanded="false"></button>
+        <div class="dd-menu">
+          <a href="/#services"><b>Business Websites</b><small>Sites that earn trust</small></a>
+          <a href="/#services"><b>Landing Pages</b><small>One page, one clear goal</small></a>
+          <a href="/#services"><b>Website Redesign</b><small>Rebuild what is not working</small></a>
+          <a href="/#services"><b>Custom Web Development</b><small>Custom platforms, built to spec</small></a>
+          <a href="/#websites" class="dd-all"><b>See our website work</b></a>
+        </div>
+      </div>
+      <div class="nav-dd">
+        <a href="/branding-work" class="nav-link nav-parent" data-sec="brand logos">Branding</a>
+        <button type="button" class="dd-toggle" aria-label="Show Branding menu" aria-expanded="false"></button>
+        <div class="dd-menu">
+          <a href="/branding-work"><b>Brand Identity</b><small>Full identity projects</small></a>
+          <a href="/#logos"><b>Logo Design</b><small>The logo archive</small></a>
+          <a href="/#brand"><b>Visual Identity</b><small>Print, packaging and stationery</small></a>
+          <a href="/branding-work" class="dd-all"><b>View all branding work</b></a>
+        </div>
+      </div>
+      <div class="nav-dd">
+        <a href="/team#about" class="nav-link nav-parent">About</a>
+        <button type="button" class="dd-toggle" aria-label="Show About menu" aria-expanded="false"></button>
+        <div class="dd-menu">
+          <a href="/team#about"><b>About Grey Creatives</b><small>The studio</small></a>
+          <a href="/team#team"><b>Our Team</b><small>The people behind it</small></a>
+        </div>
+      </div>
+      <a href="/reviews" class="nav-link">Reviews</a>
+      <a href="/#contact" class="nav-cta nav-link">Start a project</a>
+    </nav>
   <div class="header-right">
     <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -711,11 +735,10 @@
       <a href="/" class="logo"><span class="dot"></span>Grey Creatives</a>
       <div class="footer-nav">
         <a href="/#work" class="nav-link">Work</a>
-        <a href="/#services" class="nav-link">Services</a>
+        <a href="/#services" class="nav-link">Website Design</a>
         <a href="/branding-work" class="nav-link">Branding</a>
-        <a href="/#logos" class="nav-link">Logos</a>
         <a href="/reviews" class="nav-link">Reviews</a>
-    <a href="/team" class="nav-link">Team</a>
+    <a href="/team" class="nav-link">About</a>
     <a href="assets/Israel_Timilehin_Resume.pdf" download="Israel_Timilehin_Resume.pdf" class="nav-link nav-resume">Resume</a>
         <a href="mailto:gr3ycreatives@gmail.com" class="nav-link">Contact</a>
       </div>

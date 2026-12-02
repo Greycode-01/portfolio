@@ -119,18 +119,21 @@ var IC = {
 var TIPS = {
   home:['home','Back to the top'],
   work:['work','Selected builds'], services:['services','What we do'], branding:['branding','Identity archive'], logos:['logos','Every logo we have designed'],
-  about:['about','The studio'], reviews:['reviews','Client words'], team:['team','The people behind it'], resume:['resume','Download my resume (PDF)']
+  about:['about','The studio'], reviews:['reviews','Client words'], team:['team','The people behind it'], resume:['resume','Download my resume (PDF)'],
+  'website design':['services','']
 };
+var CHEV = '<svg class="dd-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function initTopNav(){
   var header = $('siteHeader'), nav = $('navLinks'); if(!header || !nav || header.getAttribute('data-gcnav')) return;
   header.setAttribute('data-gcnav', '1');
   var links = [];
-  nav.querySelectorAll('a').forEach(function(a){
-    var cta = a.classList.contains('nav-cta'), label = a.textContent.replace(/\s+/g, ' ').trim(), key = label.toLowerCase(), meta = TIPS[key] || ['work', ''];
-    a.setAttribute('data-tip', cta ? 'Start a project · say hello' : label + (meta[1] ? ' · ' + meta[1] : ''));
-    a.innerHTML = (cta ? IC.cta : IC[meta[0]]) + '<span class="nl">' + label + '</span>';
+  nav.querySelectorAll(':scope > a, :scope > .nav-dd > a.nav-parent').forEach(function(a){
+    var cta = a.classList.contains('nav-cta'), parent = a.classList.contains('nav-parent'), label = a.textContent.replace(/\s+/g, ' ').trim(), key = label.toLowerCase(), meta = TIPS[key] || ['work', ''];
+    if(!parent){ a.setAttribute('data-tip', cta ? 'Start a project · say hello' : label + (meta[1] ? ' · ' + meta[1] : '')); }
+    a.innerHTML = (cta ? IC.cta : IC[meta[0]]) + '<span class="nl">' + label + '</span>' + (parent ? CHEV : '');
     if(!cta){ links.push(a); }
   });
+  initDropdowns(header, nav);
   var tt = $('themeToggle');
   if(tt){
     var setTip = function(){ tt.setAttribute('data-tip', 'Theme: ' + (root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light') + ' · T'); };
@@ -145,7 +148,10 @@ function initTopNav(){
   // highlight the section you are in (same-page links only)
   if('IntersectionObserver' in window){
     var map = {};
-    links.forEach(function(a){ var h = a.getAttribute('href') || ''; var i = h.indexOf('#'); if(i > -1 && (i === 0 || /index/.test(h.slice(0, i)))){ var id = h.slice(i + 1); if($(id)){ map[id] = a; } } });
+    links.forEach(function(a){
+      var h = a.getAttribute('href') || ''; var i = h.indexOf('#'); if(i > -1 && (i === 0 || /index/.test(h.slice(0, i)))){ var id = h.slice(i + 1); if($(id)){ map[id] = a; } }
+      (a.getAttribute('data-sec') || '').split(' ').forEach(function(id){ if(id && $(id)){ map[id] = a; } });
+    });
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; links.forEach(function(a){ a.classList.remove('is-cur'); }); if(map[e.target.id]){ map[e.target.id].classList.add('is-cur'); } }); }, { rootMargin:'-45% 0px -50% 0px' });
     doc.querySelectorAll('section[id]').forEach(function(sec){ io.observe(sec); });
   }
@@ -156,6 +162,27 @@ function initTopNav(){
   header.addEventListener('pointerleave', function(){ header._last = null; }, { passive:true });
   initVisits();
   initMobileMenu(header, nav);
+}
+
+/* dropdowns: hover/focus on desktop (CSS), tap on the chevron on touch and in the mobile menu */
+function initDropdowns(header, nav){
+  var dds = Array.prototype.slice.call(nav.querySelectorAll('.nav-dd'));
+  if(!dds.length) return;
+  function shut(except){ dds.forEach(function(d){ if(d !== except && d.classList.contains('open')){ d.classList.remove('open'); var b = d.querySelector('.dd-toggle'); if(b){ b.setAttribute('aria-expanded', 'false'); } } }); }
+  dds.forEach(function(d){
+    var b = d.querySelector('.dd-toggle'); if(!b) return;
+    b.innerHTML = CHEV;
+    b.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var open = !d.classList.contains('open'); shut(d); d.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sfx('click');
+    });
+  });
+  doc.addEventListener('click', function(e){ if(!e.target.closest || !e.target.closest('.nav-dd')){ shut(); } });
+  doc.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ shut(); } });
+  nav.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.dd-menu a')){ shut(); try{ if(doc.activeElement && doc.activeElement.blur){ doc.activeElement.blur(); } }catch(x){} } });
+  // when the mobile panel closes, fold the submenus too
+  new MutationObserver(function(){ if(!nav.classList.contains('open')){ shut(); } }).observe(nav, { attributes:true, attributeFilter:['class'] });
 }
 
 /* mobile menu: close button, tap-outside, Escape, scroll lock */
