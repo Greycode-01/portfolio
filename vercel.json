@@ -32,10 +32,6 @@
     {
       "source": "/contact",
       "destination": "/index.html"
-    },
-    {
-      "source": "/our-team",
-      "destination": "/team.html"
     }
   ]
 }

@@ -120,7 +120,7 @@ var TIPS = {
   home:['home','Back to the top'],
   work:['work','Selected builds'], services:['services','What we do'], branding:['branding','Identity archive'], logos:['logos','Every logo we have designed'],
   about:['about','The studio'], reviews:['reviews','Client words'], team:['team','The people behind it'], resume:['resume','Download my resume (PDF)'],
-  'website design':['services','']
+  'website design':['services',''], 'our team':['team','The people behind it']
 };
 var CHEV = '<svg class="dd-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function initTopNav(){
@@ -420,7 +420,7 @@ if(doc.readyState === 'loading'){ doc.addEventListener('DOMContentLoaded', boot)
 /* ---------- clean section links: /services instead of /#services ---------- */
 (function(){
   var doc = document;
-  var MAP = { '/': 'home', '/our-work': 'work', '/services': 'services', '/websites': 'websites', '/logos': 'logos', '/brand-work': 'brand', '/video-editing': 'video', '/contact': 'contact', '/our-team': 'team' };
+  var MAP = { '/': 'home', '/our-work': 'work', '/services': 'services', '/websites': 'websites', '/logos': 'logos', '/brand-work': 'brand', '/video-editing': 'video', '/contact': 'contact' };
   var REV = {}; Object.keys(MAP).forEach(function(k){ REV[MAP[k]] = k; });
   var live = /greycreatives|localhost|127\.0\.0\.1/.test(location.hostname);
   function norm(p){ p = String(p || '/').replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''); return p.length > 1 ? p.replace(/\/+$/, '') : '/'; }
