@@ -10,13 +10,17 @@ function tags(arr){ return (arr && arr.length) ? '<div class="cs-tags">' + arr.m
 function stars(n){ n = Math.max(1, Math.min(5, Math.round(Number(n)) || 5)); return '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n) + '</span>'; }
 
 /* ---------- cards: homepage shows one featured case study, /case-studies shows all ---------- */
+var ARROWUP = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 function cardHTML(c){
-  return '<a class="cs-card sound-click" href="/work/' + esc(c.slug) + '">' +
-    '<div class="cs-thumb"><img src="' + esc(c.cover) + '" alt="' + esc(c.coverAlt || c.name) + '" loading="lazy" decoding="async"></div>' +
+  var inner = '<div class="cs-thumb"><img src="' + esc(c.cover) + '" alt="' + esc(c.coverAlt || c.name) + '" loading="lazy" decoding="async"></div>' +
     '<div class="cs-body"><span class="cs-label">Case study</span><h3>' + esc(c.name) + '</h3>' +
     '<p class="cs-ind">' + esc(c.industry) + '</p>' +
-    (c.summary ? '<p class="cs-sum">' + esc(c.summary) + '</p>' : '') + tags(c.services) +
-    '<span class="cs-go">Read case study ' + ARROW + '</span></div></a>';
+    (c.summary ? '<p class="cs-sum">' + esc(c.summary) + '</p>' : '') + tags(c.services);
+  if(c.url){
+    return '<article class="cs-card cs-has-live"><a class="cs-main sound-click" href="/work/' + esc(c.slug) + '" aria-label="' + esc(c.name) + ' case study">' + inner + '</div></a>' +
+      '<a class="cs-live sound-click" href="' + esc(c.url) + '" target="_blank" rel="noopener">Visit live website ' + ARROWUP + '</a></article>';
+  }
+  return '<a class="cs-card sound-click" href="/work/' + esc(c.slug) + '">' + inner + '<span class="cs-go">Read case study ' + ARROW + '</span></div></a>';
 }
 var home = document.querySelector('[data-cases="home"]');
 if(home){
