@@ -420,7 +420,7 @@ if(doc.readyState === 'loading'){ doc.addEventListener('DOMContentLoaded', boot)
 /* ---------- clean section links: /services instead of /#services ---------- */
 (function(){
   var doc = document;
-  var MAP = { '/': 'home', '/our-work': 'work', '/services': 'services', '/websites': 'websites', '/logos': 'logos', '/brand-work': 'brand', '/video-editing': 'video', '/contact': 'contact' };
+  var MAP = { '/': 'home', '/our-work': 'work', '/services': 'services', '/websites': 'websites', '/logos': 'logos', '/brand-work': 'brand', '/video-editing': 'video' };
   var REV = {}; Object.keys(MAP).forEach(function(k){ REV[MAP[k]] = k; });
   var live = /greycreatives|localhost|127\.0\.0\.1/.test(location.hostname);
   function norm(p){ p = String(p || '/').replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''); return p.length > 1 ? p.replace(/\/+$/, '') : '/'; }
