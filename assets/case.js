@@ -13,7 +13,7 @@ function stars(n){ n = Math.max(1, Math.min(5, Math.round(Number(n)) || 5)); ret
 var ARROWUP = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 function cardHTML(c){
   var inner = '<div class="cs-thumb"><img src="' + esc(c.cover) + '" alt="' + esc(c.coverAlt || c.name) + '" loading="lazy" decoding="async"></div>' +
-    '<div class="cs-body"><span class="cs-label">Case study</span><h3>' + esc(c.name) + '</h3>' +
+    '<div class="cs-body"><span class="cs-label">Case study</span><h3 role="heading" aria-level="2">' + esc(c.name) + '</h3>' +
     '<p class="cs-ind">' + esc(c.industry) + '</p>' +
     (c.summary ? '<p class="cs-sum">' + esc(c.summary) + '</p>' : '') + tags(c.services);
   if(c.url){
@@ -46,8 +46,8 @@ if(idx < 0){ location.replace('/our-work'); return; }
 var c = CASES[idx];
 
 function setMeta(sel, attr, val){ var el = document.querySelector(sel); if(el){ el.setAttribute(attr, val); } }
-var title = c.name + ' — Case Study | Grey Creatives';
-var desc = c.metaDescription || ('Case study: ' + c.name + ' (' + c.industry + '). ' + (c.services || []).join(', ') + ' by Grey Creatives.');
+var title = c.name + ' — Case Study | Israel Timilehin';
+var desc = c.metaDescription || ('Case study: ' + c.name + ' (' + c.industry + '). ' + (c.services || []).join(', ') + ' by Israel Timilehin, Grey Creatives.');
 var abs = location.origin + '/work/' + c.slug, img = location.origin + '/' + String(c.cover).replace(/^\//, '');
 document.title = title;
 setMeta('meta[name="description"]', 'content', desc);
@@ -62,7 +62,7 @@ function block(label, inner){ return inner ? '<section class="cs-block"><div cla
 var out = '';
 out += '<section class="section-pad page-intro cs-head"><div class="wrap reveal in-view">' +
   '<a class="cs-crumb" href="/case-studies">← All case studies</a><span class="kicker">Case study</span><h1>' + esc(c.name) + '</h1>' +
-  '<div class="cs-meta">' + row('Industry', esc(c.industry)) + row('Location', esc(c.location)) + (c.services && c.services.length ? '<div><b>Services</b>' + tags(c.services) + '</div>' : '') + '</div>' +
+  '<div class="cs-meta">' + row('Industry', esc(c.industry)) + row('Location', esc(c.location)) + row('My role', esc(c.role)) + (c.services && c.services.length ? '<div><b>Services</b>' + tags(c.services) + '</div>' : '') + (c.stack && c.stack.length ? '<div><b>Stack</b>' + tags(c.stack) + '</div>' : '') + '</div>' +
   (c.url ? '<a class="pf-visit sound-click" href="' + esc(c.url) + '" target="_blank" rel="noopener">Visit live site ' + ARROW + '</a>' : '') + '</div></section>';
 if(c.cover){
   out += '<section class="cs-hero"><div class="wrap reveal in-view"><div class="pf-browser">' +
@@ -71,7 +71,7 @@ if(c.cover){
 out += block('The client', c.client ? '<p>' + esc(c.client) + '</p>' : '');
 out += block('The problem', c.problem ? '<p>' + esc(c.problem) + '</p>' : '');
 var gal = (c.gallery && c.gallery.length) ? '<div class="cs-gallery">' + c.gallery.map(function(g){ return '<figure><img src="' + esc(g[0]) + '" alt="' + esc(g[1] || '') + '" loading="lazy" decoding="async"></figure>'; }).join('') + '</div>' : '';
-out += block('What we did', (c.did && c.did.length ? '<ul class="cs-list">' + c.did.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + gal);
+out += block('What I did', (c.did && c.did.length ? '<ul class="cs-list">' + c.did.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') + gal);
 out += block('The result', c.result ? '<p>' + esc(c.result) + '</p>' : '');
 var revs = REVIEWS.filter(function(r){ return r && r.case === c.slug && r.text && r.name; });
 if(revs.length){

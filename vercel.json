@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/team",
+      "destination": "/resume",
+      "permanent": false
+    },
+    {
+      "source": "/video-editing",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/work/:slug",

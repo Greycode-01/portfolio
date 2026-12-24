@@ -11,8 +11,9 @@
   if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
 })();
 </script>
-<title>Contact — Grey Creatives</title>
-<meta name="description" content="Start a project with Grey Creatives. Send an enquiry, email us or chat on WhatsApp.">
+<title>Hire Me — Contact Israel Timilehin | Grey Creatives</title>
+<meta name="description" content="Hire me or start a project. Send an enquiry, email me or chat with me on WhatsApp.">
+<link rel="canonical" href="https://greycreatives.vercel.app/contact">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="shortcut icon" href="favicon.ico">
@@ -20,11 +21,11 @@
 <meta name="theme-color" content="#FAFAF8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact — Grey Creatives">
-<meta property="og:description" content="Start a project with Grey Creatives. Send an enquiry, email us or chat on WhatsApp.">
+<meta property="og:description" content="Hire me or start a project. Send an enquiry, email me or chat with me on WhatsApp.">
 <meta property="og:image" content="/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact — Grey Creatives">
-<meta name="twitter:description" content="Start a project with Grey Creatives. Send an enquiry, email us or chat on WhatsApp.">
+<meta name="twitter:description" content="Hire me or start a project. Send an enquiry, email me or chat with me on WhatsApp.">
 <meta name="twitter:image" content="/og-image.png">
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -771,9 +772,9 @@
           <a href="/branding-work" class="dd-all"><b>View all branding work</b></a>
         </div>
       </div>
-      <a href="/team" class="nav-link">Our Team</a>
+      <a href="/resume" class="nav-link">Resume</a>
       <a href="/reviews" class="nav-link">Reviews</a>
-      <a href="/contact" class="nav-cta nav-link">Start a project</a>
+      <a href="/contact" class="nav-cta nav-link">Hire me</a>
     </nav>
   <div class="header-right">
     <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
@@ -788,7 +789,8 @@
   <div class="wrap">
     <span class="file-tag reveal">contact.json<span class="ft-cursor"></span></span>
     <h1 class="reveal" style="font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;max-width:760px">Have a project <span style="color:var(--blue-text);">worth doing properly?</span></h1>
-    <p class="lede-sub reveal">Let's discuss what you're building, what you want to achieve, and how Grey Creatives can help bring it to life.</p>
+    <p class="lede-sub reveal">Let's discuss what you're building, what you want to achieve, and how I can help bring it to life.</p>
+    <p class="hire-line reveal">Hiring for a role or a contract? Skip the form: <a href="mailto:gr3ycreatives@gmail.com">email me</a>, <a href="https://wa.me/2349167815551" target="_blank" rel="noopener">message me on WhatsApp</a> or <a href="/resume">read my resume</a>.</p>
     <div class="enquiry-layout">
       <form class="enquiry-form" id="enquiryForm" novalidate>
         <fieldset class="field-group">
@@ -826,7 +828,7 @@
         </fieldset>
 
         <div class="field-group">
-          <label for="enqMessage">Tell us about your project <span class="optional">(optional)</span></label>
+          <label for="enqMessage">Tell me about your project <span class="optional">(optional)</span></label>
           <textarea id="enqMessage" name="message" rows="4" placeholder="Briefly describe your project, what you want to achieve, and any important requirements."></textarea>
         </div>
 
@@ -873,8 +875,7 @@
         <a href="/case-studies" class="nav-link">Website Design</a>
         <a href="/branding-work" class="nav-link">Branding</a>
         <a href="/reviews" class="nav-link">Reviews</a>
-    <a href="/team" class="nav-link">Our Team</a>
-    <a href="assets/Israel_Timilehin_Resume.pdf" download="Israel_Timilehin_Resume.pdf" class="nav-link nav-resume">Resume</a>
+    <a href="/resume" class="nav-link">Resume</a>
         <a href="/contact" class="nav-link active-link">Contact</a>
       </div>
     </div>
@@ -1084,7 +1085,7 @@
       var timeline = fieldVal('timeline');
       var message = document.getElementById('enqMessage').value.trim();
       var name = document.getElementById('enqName').value.trim();
-      parts.push('Hi Grey Creatives, I\'d like to start a project.');
+      parts.push('Hi Israel, I\'d like to start a project.');
       if(service) parts.push('Service: ' + service);
       if(budget) parts.push('Budget: ' + budget);
       if(timeline) parts.push('Timeline: ' + timeline);
@@ -1174,7 +1175,7 @@
         body: JSON.stringify(payload)
       }).then(function(res){
         if(res.ok){
-          showStatus('success', 'Thanks — your enquiry has been sent. We\'ll get back to you shortly.');
+          showStatus('success', 'Thanks — your enquiry has been sent. I\'ll get back to you shortly.');
           enquiryForm.reset();
           updateWhatsapp();
         } else {
@@ -1183,7 +1184,7 @@
           });
         }
       }).catch(function(){
-        showStatus('error', 'Something went wrong sending your enquiry. Please try again, or reach us directly by email or WhatsApp below.');
+        showStatus('error', 'Something went wrong sending your enquiry. Please try again, or reach me directly by email or WhatsApp below.');
       }).finally(function(){
         submitting = false;
         submitBtn.disabled = false;

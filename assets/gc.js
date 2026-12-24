@@ -62,7 +62,7 @@ GC.spriteSVG = function(){
     '</svg>';
 };
 
-var QUIPS = ['ship it.', '2px off. fixing.', 'sudo hire grey', 'hire us :)', 'git push --force-with-love', 'no bugs. only features.', 'press M for music', 'try the konami code'];
+var QUIPS = ['ship it.', '2px off. fixing.', 'sudo hire grey', 'hire me :)', 'git push --force-with-love', 'no bugs. only features.', 'press M for music', 'try the konami code'];
 function initRunner(){
   var r = el('div', 'gc-runner');
   r.innerHTML = '<div class="gcr-track" aria-hidden="true"></div><div class="gcr-actor" id="gcrActor" role="img" aria-label="Pixel runner that follows your scroll"><span class="gcr-label" id="gcrLabel">0%</span><span class="gcr-bubble" id="gcrBubble"></span><div class="gcr-body">' + GC.spriteSVG() + '</div></div>';
@@ -118,8 +118,8 @@ var IC = {
 };
 var TIPS = {
   home:['home','Back to the top'],
-  work:['work','Selected builds'], services:['services','What we do'], branding:['branding','Identity archive'], logos:['logos','Every logo we have designed'],
-  about:['about','The studio'], reviews:['reviews','Client words'], team:['team','The people behind it'], resume:['resume','Download my resume (PDF)'],
+  work:['work','Selected builds'], services:['services','What I do'], branding:['branding','Identity archive'], logos:['logos','Every logo I have designed'],
+  about:['about','The studio'], reviews:['reviews','Client words'], team:['team','The people behind it'], resume:['about','Experience, skills and PDF'],
   'website design':['services',''], 'our team':['team','The people behind it']
 };
 var CHEV = '<svg class="dd-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -129,7 +129,7 @@ function initTopNav(){
   var links = [];
   nav.querySelectorAll(':scope > a, :scope > .nav-dd > a.nav-parent').forEach(function(a){
     var cta = a.classList.contains('nav-cta'), parent = a.classList.contains('nav-parent'), label = a.textContent.replace(/\s+/g, ' ').trim(), key = label.toLowerCase(), meta = TIPS[key] || ['work', ''];
-    if(!parent){ a.setAttribute('data-tip', cta ? 'Start a project · say hello' : label + (meta[1] ? ' · ' + meta[1] : '')); }
+    if(!parent){ a.setAttribute('data-tip', cta ? 'Hire me · say hello' : label + (meta[1] ? ' · ' + meta[1] : '')); }
     a.innerHTML = (cta ? IC.cta : IC[meta[0]]) + '<span class="nl">' + label + '</span>' + (parent ? CHEV : '');
     if(!cta){ links.push(a); }
   });
@@ -420,7 +420,7 @@ if(doc.readyState === 'loading'){ doc.addEventListener('DOMContentLoaded', boot)
 /* ---------- clean section links: /services instead of /#services ---------- */
 (function(){
   var doc = document;
-  var MAP = { '/': 'home', '/our-work': 'work', '/services': 'services', '/websites': 'websites', '/logos': 'logos', '/brand-work': 'brand', '/video-editing': 'video' };
+  var MAP = { '/': 'home', '/our-work': 'work', '/services': 'services', '/websites': 'websites', '/logos': 'logos', '/brand-work': 'brand' };
   var REV = {}; Object.keys(MAP).forEach(function(k){ REV[MAP[k]] = k; });
   var live = /greycreatives|localhost|127\.0\.0\.1/.test(location.hostname);
   function norm(p){ p = String(p || '/').replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''); return p.length > 1 ? p.replace(/\/+$/, '') : '/'; }

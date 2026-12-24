@@ -12,7 +12,8 @@
 })();
 </script>
 <title>Reviews — Grey Creatives</title>
-<meta name="description" content="Read what clients say about working with Grey Creatives, and leave your own review of our web design, branding, or video editing work.">
+<meta name="description" content="Read what clients say about working with me, and leave your own review of my web design, branding, or video editing work.">
+<link rel="canonical" href="https://greycreatives.vercel.app/reviews">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="shortcut icon" href="favicon.ico">
@@ -516,7 +517,7 @@
 
   /* ---------- testimonials ---------- */
   .testimonial-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; margin-top:16px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:24px; margin-top:16px;
   }
   .testimonial-card{
     background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:36px;
@@ -683,9 +684,9 @@
           <a href="/branding-work" class="dd-all"><b>View all branding work</b></a>
         </div>
       </div>
-      <a href="/team" class="nav-link">Our Team</a>
+      <a href="/resume" class="nav-link">Resume</a>
       <a href="/reviews" class="nav-link active-link">Reviews</a>
-      <a href="/contact" class="nav-cta nav-link">Start a project</a>
+      <a href="/contact" class="nav-cta nav-link">Hire me</a>
     </nav>
   <div class="header-right">
     <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
@@ -700,8 +701,8 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="kicker">Client Reviews</span>
-      <h2>What it's like <span style="color:var(--blue-text);">working with us.</span></h2>
-      <p>Every review on this page comes straight from a client we've worked with, unedited. If we've worked together, we'd love to hear how it went.</p>
+      <h1>What it's like <span style="color:var(--blue-text);">working with me.</span></h1>
+      <p>Every review on this page comes straight from a client I've worked with, unedited. If we've worked together, I'd love to hear how it went.</p>
     </div>
   </div>
 </section>
@@ -716,8 +717,8 @@
   <div class="wrap review-layout">
     <div class="reveal">
       <span class="kicker">Leave a review</span>
-      <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem); font-weight:700; margin-bottom:18px; line-height:1.15;">Worked with us? <span style="color:var(--blue-text);">Tell us how it went.</span></h2>
-      <p style="color:var(--grey-700); font-size:1.02rem; max-width:420px;">Your review helps the next business know what to expect from Grey Creatives. We read every review before it goes on this page.</p>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem); font-weight:700; margin-bottom:18px; line-height:1.15;">Worked with me? <span style="color:var(--blue-text);">Tell me how it went.</span></h2>
+      <p style="color:var(--grey-700); font-size:1.02rem; max-width:420px;">Your review helps the next business know what to expect from working with me. I read every review before it goes on this page.</p>
     </div>
 
     <form class="review-form reveal" id="reviewForm" data-notify-action="https://formspree.io/f/mrpbndwj" method="POST">
@@ -736,7 +737,7 @@
       <div class="form-field">
         <label for="revEmail">Email</label>
         <input type="email" id="revEmail" name="email" required placeholder="jane@acme.com">
-        <span class="form-note">Only used if we need to follow up — never shown publicly.</span>
+        <span class="form-note">Only used if I need to follow up — never shown publicly.</span>
       </div>
 
       <div class="form-field">
@@ -752,7 +753,7 @@
 
       <div class="form-field">
         <label for="revMessage">Your review</label>
-        <textarea id="revMessage" name="message" required placeholder="Tell us about working with Grey Creatives..."></textarea>
+        <textarea id="revMessage" name="message" required placeholder="Tell me about working together..."></textarea>
       </div>
 
       <button type="submit" class="btn btn-primary magnetic sound-click" id="reviewSubmit">Submit review</button>
@@ -786,8 +787,7 @@
         <a href="/case-studies" class="nav-link">Website Design</a>
         <a href="/branding-work" class="nav-link">Branding</a>
         <a href="/reviews" class="nav-link active-link">Reviews</a>
-    <a href="/team" class="nav-link">Our Team</a>
-    <a href="assets/Israel_Timilehin_Resume.pdf" download="Israel_Timilehin_Resume.pdf" class="nav-link nav-resume">Resume</a>
+    <a href="/resume" class="nav-link">Resume</a>
         <a href="/contact" class="nav-link">Contact</a>
       </div>
     </div>
@@ -1021,7 +1021,7 @@
     firebaseFirestore = results[1];
   } catch(err){
     console.error('Could not load the review service:', err);
-    disableFormWithMessage("We couldn't connect to the review service just now. Please try again shortly, or email gr3ycreatives@gmail.com.");
+    disableFormWithMessage("I couldn't connect to the review service just now. Please try again shortly, or email gr3ycreatives@gmail.com.");
     return;
   }
 
@@ -1064,7 +1064,7 @@
         status.className = 'form-status';
 
         addDoc(reviewsRef, data).then(function(){
-          status.textContent = "Thank you. Your review has been received. We read every review before it goes on this page.";
+          status.textContent = "Thank you. Your review has been received. I read every review before it goes on this page.";
           status.className = 'form-status show success';
           reviewForm.reset();
           // best-effort email notification; the review is already live either way

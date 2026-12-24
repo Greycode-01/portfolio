@@ -13,31 +13,59 @@
   try{ if(sessionStorage.getItem('gc-entered')){ document.documentElement.className += ' gc-seen'; } }catch(e){}
 })();
 </script>
-<title>Grey Creatives — Web Design &amp; Branding Studio</title>
-<meta name="description" content="Grey Creatives designs and builds web experiences for brands that refuse to blend in.">
+<title>Israel Timilehin — Software Engineer &amp; Brand Designer | Grey Creatives</title>
+<meta name="description" content="I'm Israel Timilehin, a software engineer and brand designer in Lagos. I design and build websites and brand identities for businesses that want to stand out.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#FAFAF8">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Grey Creatives — Web Design &amp; Branding Studio">
-<meta property="og:description" content="Grey Creatives designs and builds web experiences for brands that refuse to blend in.">
+<meta property="og:title" content="Israel Timilehin — Software Engineer &amp; Brand Designer">
+<meta property="og:description" content="I'm Israel Timilehin, a software engineer and brand designer in Lagos. I design and build websites and brand identities for businesses that want to stand out.">
 <meta property="og:image" content="/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Grey Creatives — Web Design &amp; Branding Studio">
-<meta name="twitter:description" content="Grey Creatives designs and builds web experiences for brands that refuse to blend in.">
+<meta name="twitter:title" content="Israel Timilehin — Software Engineer &amp; Brand Designer">
+<meta name="twitter:description" content="I'm Israel Timilehin, a software engineer and brand designer in Lagos. I design and build websites and brand identities for businesses that want to stand out.">
 <meta name="twitter:image" content="/og-image.png">
 <link rel="canonical" href="https://greycreatives.vercel.app/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Grey Creatives",
-  "url": "https://greycreatives.vercel.app/",
-  "email": "gr3ycreatives@gmail.com",
-  "description": "Grey Creatives designs and builds web experiences and brand identities for businesses ready to stand out, earn trust, and grow.",
-  "sameAs": []
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://greycreatives.vercel.app/#me",
+      "name": "Israel Timilehin",
+      "alternateName": "Moses Israel Timilehin",
+      "jobTitle": "Software Engineer and Brand Designer",
+      "url": "https://greycreatives.vercel.app/",
+      "email": "gr3ycreatives@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lagos",
+        "addressCountry": "NG"
+      },
+      "worksFor": {
+        "@id": "https://greycreatives.vercel.app/#studio"
+      },
+      "sameAs": [
+        "https://github.com/Greycode-01",
+        "https://www.behance.net/greypixels"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://greycreatives.vercel.app/#studio",
+      "name": "Grey Creatives",
+      "url": "https://greycreatives.vercel.app/",
+      "email": "gr3ycreatives@gmail.com",
+      "description": "Web design and development and brand identity studio in Lagos, run by Israel Timilehin.",
+      "founder": {
+        "@id": "https://greycreatives.vercel.app/#me"
+      }
+    }
+  ]
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -971,9 +999,9 @@
           <a href="/branding-work" class="dd-all"><b>View all branding work</b></a>
         </div>
       </div>
-      <a href="/team" class="nav-link">Our Team</a>
+      <a href="/resume" class="nav-link">Resume</a>
       <a href="/reviews" class="nav-link">Reviews</a>
-      <a href="/contact" class="nav-cta nav-link">Start a project</a>
+      <a href="/contact" class="nav-cta nav-link">Hire me</a>
     </nav>
     <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -994,13 +1022,15 @@
   <div class="hero-row">
     <div class="hero-side hs-l"><b>01</b><span>Website design<br>&amp; development</span></div>
     <div class="hero-inner">
+      <a class="hero-id" href="/resume" aria-label="Israel Timilehin, read my resume"><img src="assets/img/portrait-sm.webp" alt="Portrait of Israel Timilehin" width="480" height="480" decoding="async"><span><b>Israel Timilehin</b><small>Software engineer &amp; brand designer &middot; Lagos, Nigeria</small></span></a>
       <div class="hero-eyebrow"><span class="pulse"></span><span id="heroType">Currently accepting projects</span></div>
       <h1 class="glitch" id="heroHeadline">Building <em>identities.</em><br>Creating digital experiences.</h1>
-      <p class="lede">We design and develop high-quality websites and distinctive brand identities for businesses ready to stand out, earn trust, and grow.</p>
+      <p class="lede">I design and develop high-quality websites and distinctive brand identities for businesses ready to stand out, earn trust, and grow.</p>
       <div class="hero-actions">
-        <a href="/contact" class="btn btn-primary magnetic sound-click">Start a Project</a>
-        <a href="/our-work" class="btn btn-ghost magnetic sound-click">Explore Our Work</a>
+        <a href="/resume" class="btn btn-primary magnetic sound-click">View my resume</a>
+        <a href="/our-work" class="btn btn-ghost magnetic sound-click">See my work</a>
       </div>
+      <p class="hero-links" aria-label="Find me elsewhere"><a href="https://github.com/Greycode-01" target="_blank" rel="noopener">GitHub</a><a href="https://www.behance.net/greypixels" target="_blank" rel="noopener">Behance</a><a href="mailto:gr3ycreatives@gmail.com">Email</a></p>
     </div>
     <div class="hero-side hs-r"><b>02</b><span>Brand identity<br>&amp; design</span></div>
   </div>
@@ -1080,11 +1110,11 @@
 <section class="section-pad pf-section" id="work">
   <div class="wrap">
     <div class="pf-head reveal">
-      <div><span class="kicker">Selected work</span><h2 class="mark">Our Work</h2><p>Real briefs, real clients, and the thinking behind each one.</p><a href="/contact" class="pf-btn sound-click">Start a project <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div><span class="kicker">Selected work</span><h2 class="mark">My Work</h2><p>Real briefs, real clients, and the thinking behind each one.</p><a href="/contact" class="pf-btn sound-click">Start a project <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="ws-head reveal" id="websites">
       <span class="kicker">Website Design &amp; Development</span>
-      <h3>Websites we&rsquo;ve designed and built</h3>
+      <h3>Websites I&rsquo;ve designed and built</h3>
       <p>Live sites for real clients. Turn the pages to browse them, then open the case study behind each one.</p>
     </div>
     <div class="bk reveal" id="book" aria-label="Selected websites, shown as an open book"></div>
@@ -1092,10 +1122,39 @@
   </div>
 </section>
 
+<section class="section-pad ab-section" id="about">
+  <div class="wrap ab-grid">
+    <div class="intro-photo reveal">
+      <span class="ip-card ip-back" aria-hidden="true"></span>
+      <figure class="ip-card ip-front">
+        <img src="assets/img/portrait.webp" alt="Portrait of Israel Timilehin" width="800" height="800" loading="lazy" decoding="async">
+        <figcaption><b>Israel Timilehin</b><span>Software Engineer &amp; Brand Designer</span></figcaption>
+      </figure>
+      <span class="ip-chip c1">Design</span><span class="ip-chip c2">Code</span>
+    </div>
+    <div class="ab-copy reveal">
+      <span class="kicker">About me</span>
+      <h2>A designer who also <em>ships the code.</em></h2>
+      <p>I&rsquo;m a software engineer and brand designer in Lagos. I take a client from logo to launch: the brand identity, the interface and a fast, production-ready website. I work in Figma and Illustrator as comfortably as in HTML, CSS, JavaScript and PHP, so what I design is what ships.</p>
+      <p>Grey Creatives is the studio I run, and everything in my work section is real client work.</p>
+      <ul class="ab-facts">
+        <li>Lagos, Nigeria &middot; WAT (UTC+1)</li>
+        <li>20+ brand identities</li>
+        <li>Websites designed and built end to end</li>
+        <li>Open to freelance and contract work</li>
+      </ul>
+      <div class="ab-actions">
+        <a href="/resume" class="btn btn-primary magnetic sound-click">Read my resume</a>
+        <a href="/contact" class="btn btn-ghost magnetic sound-click">Hire me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-pad svc-section" id="services">
   <div class="wrap">
     <div class="pf-head reveal">
-      <div><span class="kicker">What we do</span><h2 class="mark">Three disciplines, one studio.</h2>
+      <div><span class="kicker">What I do</span><h2 class="mark">Three disciplines, one studio.</h2>
       <p>Web is the core of the work. Brand identity and video sit alongside it, built to work together.</p></div>
     </div>
     <div class="pf-rail svc-rail reveal" data-rail>
@@ -1115,7 +1174,7 @@
         <h3>Video Editing</h3>
         <p>Promotional and social edits that turn raw footage into something a brand is proud to post.</p>
         <div class="chips"><span>Promos</span><span>Social edits</span><span>Motion</span></div>
-        <a href="/video-editing" class="cap-link sound-click">See the video work <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/contact" class="cap-link sound-click">Ask about video work <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </div>
@@ -1188,7 +1247,7 @@
   <script type="application/json" id="gcLogos">[{"n": "Abiola's Farm", "f": "l01", "k": "w", "bg": "#ffffff"}, {"n": "Beautifyde", "f": "l02", "k": "m", "bg": "#a0927d"}, {"n": "CareRush Pharmacy", "f": "l03", "k": "w", "bg": "#ffffff"}, {"n": "Elegance by Marz", "f": "l04", "k": "w", "bg": "#ffffff"}, {"n": "Famous Property Consultant", "f": "l05", "k": "m", "bg": "#f2f2f2"}, {"n": "Florieben Technology", "f": "l06", "k": "m", "bg": "#656565"}, {"n": "Fynamis Invest Solutions", "f": "l07", "k": "w", "bg": "#ffffff"}, {"n": "GiftingMode", "f": "l08", "k": "w", "bg": "#ffffff"}, {"n": "Monday Alade Foundation", "f": "l09", "k": "m", "bg": "#c0b4c1"}, {"n": "Moodsurf", "f": "l10", "k": "w", "bg": "#ffffff"}, {"n": "Naija BreadHouse", "f": "l11", "k": "w", "bg": "#ffffff"}, {"n": "Nature Renew", "f": "l12", "k": "w", "bg": "#ffffff"}, {"n": "Noniblaq", "f": "l13", "k": "m", "bg": "#2e2d2b"}, {"n": "OBI Smooth-Tech", "f": "l14", "k": "m", "bg": "#746c60"}, {"n": "SendX Logistics", "f": "l15", "k": "w", "bg": "#ffffff"}, {"n": "Shayan Private Equity", "f": "l16", "k": "w", "bg": "#ffffff"}, {"n": "Soladet International Foundation", "f": "l17", "k": "m", "bg": "#766e65"}, {"n": "Vee Threads & Co", "f": "l18", "k": "m", "bg": "#d0ccbf"}, {"n": "Youth Nation Media", "f": "l19", "k": "w", "bg": "#ffffff"}, {"n": "Kelegan", "f": "l20", "k": "w", "bg": "#ffffff"}, {"n": "IntelPRO Solutions", "f": "l21", "k": "w", "bg": "#ffffff"}, {"n": "YA Foundation", "f": "l22", "k": "w", "bg": "#ffffff"}, {"n": "Three Strands Health & Wellness", "f": "l23", "k": "w", "bg": "#ffffff"}, {"n": "Dealer Global Auto", "f": "l24", "k": "w", "bg": "#ffffff"}, {"n": "Relief Motion Physiotherapy", "f": "l25", "k": "w", "bg": "#ffffff"}]</script>
 </section>
 
-<section class="section-pad reel-section" id="video">
+<section class="section-pad reel-section" id="video" hidden style="display:none">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="file-tag">reel.mp4<span class="ft-cursor"></span></span>
@@ -1229,7 +1288,7 @@
     <div class="section-head reveal">
       <span class="file-tag">reviews.json<span class="ft-cursor"></span></span>
       <span class="kicker">Client feedback</span>
-      <h2>Don't just take <span style="color:var(--blue-text);">our word for it.</span></h2>
+      <h2>Don't just take <span style="color:var(--blue-text);">my word for it.</span></h2>
     </div>
     <div data-reviews="home" aria-live="polite"></div>
     <div class="reveal" style="margin-top:40px;">
@@ -1242,7 +1301,8 @@
   <div class="wrap">
     <span class="file-tag reveal">contact.json<span class="ft-cursor"></span></span>
     <h2 class="reveal">Have a project <span style="color:var(--blue-text);">worth doing properly?</span></h2>
-    <p class="lede-sub reveal">Let's discuss what you're building, what you want to achieve, and how Grey Creatives can help bring it to life.</p>
+    <p class="lede-sub reveal">Let's discuss what you're building, what you want to achieve, and how I can help bring it to life.</p>
+    <p class="hire-line reveal">Hiring for a role or a contract? Skip the form: <a href="mailto:gr3ycreatives@gmail.com">email me</a>, <a href="https://wa.me/2349167815551" target="_blank" rel="noopener">message me on WhatsApp</a> or <a href="/resume">read my resume</a>.</p>
 
     <div class="enquiry-layout reveal">
       <form class="enquiry-form" id="enquiryForm" novalidate>
@@ -1281,7 +1341,7 @@
         </fieldset>
 
         <div class="field-group">
-          <label for="enqMessage">Tell us about your project <span class="optional">(optional)</span></label>
+          <label for="enqMessage">Tell me about your project <span class="optional">(optional)</span></label>
           <textarea id="enqMessage" name="message" rows="4" placeholder="Briefly describe your project, what you want to achieve, and any important requirements."></textarea>
         </div>
 
@@ -1329,8 +1389,7 @@
         <a href="/case-studies" class="nav-link">Website Design</a>
         <a href="/branding-work" class="nav-link">Branding</a>
         <a href="/reviews" class="nav-link">Reviews</a>
-    <a href="/team" class="nav-link">Our Team</a>
-    <a href="assets/Israel_Timilehin_Resume.pdf" download="Israel_Timilehin_Resume.pdf" class="nav-link nav-resume">Resume</a>
+    <a href="/resume" class="nav-link">Resume</a>
         <a href="/contact" class="nav-link">Contact</a>
       </div>
     </div>
@@ -1555,7 +1614,7 @@
       var timeline = fieldVal('timeline');
       var message = document.getElementById('enqMessage').value.trim();
       var name = document.getElementById('enqName').value.trim();
-      parts.push('Hi Grey Creatives, I\'d like to start a project.');
+      parts.push('Hi Israel, I\'d like to start a project.');
       if(service) parts.push('Service: ' + service);
       if(budget) parts.push('Budget: ' + budget);
       if(timeline) parts.push('Timeline: ' + timeline);
@@ -1645,7 +1704,7 @@
         body: JSON.stringify(payload)
       }).then(function(res){
         if(res.ok){
-          showStatus('success', 'Thanks — your enquiry has been sent. We\'ll get back to you shortly.');
+          showStatus('success', 'Thanks — your enquiry has been sent. I\'ll get back to you shortly.');
           enquiryForm.reset();
           updateWhatsapp();
         } else {
@@ -1654,7 +1713,7 @@
           });
         }
       }).catch(function(){
-        showStatus('error', 'Something went wrong sending your enquiry. Please try again, or reach us directly by email or WhatsApp below.');
+        showStatus('error', 'Something went wrong sending your enquiry. Please try again, or reach me directly by email or WhatsApp below.');
       }).finally(function(){
         submitting = false;
         submitBtn.disabled = false;

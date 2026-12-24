@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-['our-work', 'services', 'websites', 'logos', 'brand-work', 'video-editing'].forEach(n => {
+['our-work', 'services', 'websites', 'logos', 'brand-work'].forEach(n => {
   fs.writeFileSync(path.join(root, n + '.html'), home);
   console.log('wrote ' + n + '.html');
 });

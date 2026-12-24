@@ -17,6 +17,8 @@
        industry   e.g. 'Healthcare'                                    (required)
        location   e.g. 'Lagos, Nigeria'                                (optional)
        services   list of tags, e.g. ['Brand identity', 'Website']      (required)
+       role       what you did on the project, e.g. 'Web & brand designer'  (optional)
+       stack      tools used, e.g. ['HTML', 'CSS', 'Figma']                  (optional)
        url        the live website, e.g. 'https://example.com'         (optional)
        cover      image for the card and the hero, e.g. 'assets/img/home-01.webp' (required)
        coverAlt   a short description of that image                     (required)
@@ -43,6 +45,8 @@ window.GC_CASES = [
     industry: 'Healthcare — nurse practitioner / health and wellness practice',
     location: '',          // TODO (optional): add the client's city / state / country
     services: ['Brand identity', 'Website design & development', 'Blog'],
+    role: 'Web & brand designer',
+    stack: ['Illustrator', 'Photoshop', 'HTML', 'CSS', 'JavaScript'],
     url: 'https://3strandshealthnp.com',
     cover: 'assets/img/home-01.webp',
     coverAlt: 'Three Strands Health and Wellness homepage design',
@@ -52,7 +56,7 @@ window.GC_CASES = [
       'Designed the brand identity: a mark that suggests both a flowing strand and a profile, applied across signage, print and social media',
       'Designed and built the website, including a blog the practice runs itself',
       'Built a warm, editorial homepage around their "one practice, four ways to support you" model, with clear paths to book from the hero',
-      'Ongoing support: we keep making updates as the practice needs them'
+      'Ongoing support: I keep making updates as the practice needs them'
     ],
     gallery: [
       ['assets/img/home-04.webp', 'Three Strands office reception signage featuring the brand mark'],
@@ -70,6 +74,7 @@ window.GC_CASES = [
     industry: 'Media & entertainment — Lagos media house',
     location: 'Lagos, Nigeria',
     services: ['Website design & development'],
+    role: 'Website designer & developer',
     url: 'https://brontiqmedia.com/',
     cover: 'assets/img/work-brontiq.webp',
     coverAlt: 'BRONTIQ MEDIA homepage with the headline Your stories. Your entertainment. Your platform., a studio camera photo and a Now on YouTube card',
@@ -93,6 +98,8 @@ window.GC_CASES = [
     industry: 'Fintech — private equity platform',
     location: '',          // TODO (optional)
     services: ['Website design & development', 'Brand identity'],
+    role: 'Web & brand designer',
+    stack: ['Figma', 'Illustrator', 'HTML', 'CSS', 'JavaScript', 'REST APIs', 'Supabase'],
     url: 'https://www.shayanequity.com/',
     cover: 'assets/img/home-02.webp',
     coverAlt: 'Shayan Private Equity homepage design',
@@ -102,6 +109,7 @@ window.GC_CASES = [
       'Designed a dashboard-first homepage with streaming FX, gold and crypto tickers',
       'Added side-by-side plan comparisons',
       'Built a growth-forward visual system in navy and warm orange, made to earn trust before a single call happens',
+      'Built a returns calculator, a multi-currency view (NGN, USD, GBP, EUR), a live market overview, training and loans pages, a chat assistant, and login and sign-up screens',
       'Designed the brand identity: logo, letterhead and business cards'
     ],
     gallery: [
@@ -120,6 +128,8 @@ window.GC_CASES = [
     industry: 'Corporate — multi-region brand site',
     location: '',          // TODO (optional)
     services: ['Website design & development', 'Brand identity'],
+    role: 'Web & brand designer',
+    stack: ['Figma', 'Illustrator', 'HTML', 'CSS', 'JavaScript'],
     url: 'https://zavrongroup.com/',
     cover: 'assets/img/home-03.webp',
     coverAlt: 'Zavron Group homepage design',
@@ -128,7 +138,9 @@ window.GC_CASES = [
     did: [
       'Built an editorial, product-first layout that leads with photography',
       'Made a multi-country operation read as a single confident story',
-      'Designed the parent brand identity, carried onto warehouse signage, office branding, packaging and business cards'
+      'Showed the group\'s offices in Lagos, Accra and Kigali, and built a partnership request form with a confirmation flow',
+      'Designed the parent brand identity, carried onto warehouse signage, office branding, packaging and business cards',
+      'Built the brand system for its two consumer brands, Zavia Apparel and Zuria Cosmetics, so they read as one family'
     ],
     gallery: [
       ['assets/img/brand-05.webp', 'Zavron warehouse signage'],
@@ -146,6 +158,8 @@ window.GC_CASES = [
     industry: 'Non-profit — cybersecurity awareness',
     location: '',          // TODO (optional)
     services: ['Website design & development'],
+    role: 'Lead developer & designer',
+    stack: ['HTML', 'CSS', 'JavaScript', 'PHP', 'SQLite', 'Google OAuth', 'REST APIs'],
     url: 'https://yafoundationglobal.org/',
     cover: 'assets/img/work-ya.webp',
     coverAlt: 'YA Foundation homepage with the headline Building a Safer Digital Future, a live security event feed and a free course card',
@@ -155,6 +169,8 @@ window.GC_CASES = [
       'Built a multi-page experience in the foundation\'s own blue and red',
       'Created pages for programmes, a cyber-safety hub and the team',
       'Added a live security-event feed in the hero',
+      'Built a learning platform: student accounts with Google sign-in, three free courses (AI, Cyber Security, Data Privacy), an aptitude test, self-service certificates and an admin dashboard',
+      'Added a free data-breach checker and a 100 AI Tools directory',
       'Included a light and dark toggle for every visitor'
     ],
     gallery: [],
@@ -168,6 +184,8 @@ window.GC_CASES = [
     industry: 'Cybersecurity — information security company',
     location: '',          // TODO (optional)
     services: ['Website design & development'],
+    role: 'Developer & designer',
+    stack: ['HTML', 'CSS', 'JavaScript', 'REST APIs', 'SEO'],
     url: 'https://intelproglobal.com/',
     cover: 'assets/img/work-intelpro.webp',
     coverAlt: 'IntelPRO Solutions homepage with the headline Secure your digital future and an orbit diagram of identity, cloud, data and apps',
@@ -177,6 +195,8 @@ window.GC_CASES = [
       'Designed a multi-page platform on the brand\'s blue and red',
       'Built pages for services and leadership profiles',
       'Added a curated cyber-news feed, threat briefs and free online tools',
+      'Built an on-site email breach checker and a jobs board whose listings update themselves and drop closed roles',
+      'Made the news feed curate stories and credit them to their original sources',
       'Created a hero that reads like live telemetry'
     ],
     gallery: [],

@@ -10,8 +10,8 @@ const tpl = fs.readFileSync(path.join(root, 'work.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 fs.mkdirSync(path.join(root, 'work'), { recursive: true });
 for (const c of ctx.window.GC_CASES) {
-  const title = `${c.name} — Case Study | Grey Creatives`;
-  const desc = c.metaDescription || `Case study: ${c.name} (${c.industry}). ${(c.services || []).join(', ')} by Grey Creatives.`;
+  const title = `${c.name} — Case Study | Israel Timilehin`;
+  const desc = c.metaDescription || `Case study: ${c.name} (${c.industry}). ${(c.services || []).join(', ')} by Israel Timilehin, Grey Creatives.`;
   const url = `${SITE}/work/${c.slug}`, img = `${SITE}/${String(c.cover).replace(/^\//, '')}`;
   let h = tpl
     .replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
