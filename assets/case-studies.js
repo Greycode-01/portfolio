@@ -74,7 +74,8 @@ window.GC_CASES = [
     industry: 'Media & entertainment — Lagos media house',
     location: 'Lagos, Nigeria',
     services: ['Website design & development'],
-    role: 'Website designer & developer',
+    role: 'Web developer & designer',
+    stack: ['HTML', 'CSS', 'JavaScript'],
     url: 'https://brontiqmedia.com/',
     cover: 'assets/img/work-brontiq.webp',
     coverAlt: 'BRONTIQ MEDIA homepage with the headline Your stories. Your entertainment. Your platform., a studio camera photo and a Now on YouTube card',
@@ -83,8 +84,10 @@ window.GC_CASES = [
     did: [
       'Designed a multi-page site with room for more brands to be added later',
       'Led the homepage with a serif headline, real studio photography and a "Live from Lagos" tag, so it reads as a media house at first glance',
+      'Gave each of the five brands (SAYVOLT podcast, Brontiq Trending, Legends Lounge, Fresh on Fame and Brontiq Spotlight) its own page, plus programmes, talent opportunities, partnerships, news and contact pages',
       'Added a Watch & Listen route and a live "Now on YouTube" link to the channel',
       'Built a clear path for new talent to get on the Spotlight stage',
+      'Added links to the company\'s YouTube, Instagram and TikTok, social sharing previews and a skip-to-content link for accessibility',
       'Used the brand\'s navy, orange and ash with rounded cards and buttons, and included a light and dark toggle'
     ],
     gallery: [],
