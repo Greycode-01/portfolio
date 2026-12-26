@@ -786,3 +786,11 @@
   #home .hero-links{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:360px; margin:22px auto 0; }
   #home .hero-links .hl{ min-height:48px; padding:0 12px; }
 }
+
+/* hero "See my work": solid black at rest, keeps the gold hover / press */
+#home .hero-actions .btn.btn-ghost{ background:#181717; border-color:#181717; color:#fff; }
+:root[data-theme="dark"] #home .hero-actions .btn.btn-ghost{ background:#F3F2EC; border-color:#F3F2EC; color:#181717; }
+#home .hero-actions .btn.btn-ghost:hover, #home .hero-actions .btn.btn-ghost:focus-visible{ background:var(--blue); border-color:var(--blue); color:#171717; }
+#home .hero-actions .btn.btn-ghost:active{ background:var(--blue-bright); border-color:var(--blue-bright); color:#171717; }
+:root[data-theme="dark"] #home .hero-actions .btn.btn-ghost:hover, :root[data-theme="dark"] #home .hero-actions .btn.btn-ghost:focus-visible{ background:var(--blue); border-color:var(--blue); color:#171717; }
+:root[data-theme="dark"] #home .hero-actions .btn.btn-ghost:active{ background:var(--blue-bright); border-color:var(--blue-bright); color:#171717; }
