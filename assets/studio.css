@@ -642,3 +642,98 @@
 .code-window .cw-title{color:#8b8c92}
 .code-window .c-com{color:#8d8c85}
 .ip-front figcaption span{color:#62625a}
+
+/* =====================================================================
+   MOBILE POLISH (phones & small tablets)
+   Goals: every tap target >= 44px, no sideways wobble at 320px, readable
+   small text, an easy-to-use menu. Desktop (>860px) is untouched.
+   ===================================================================== */
+@media (max-width:860px){
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+  /* header tools: 44px circles, hamburger with a proper hit area */
+  #siteHeader .header-right{ gap:8px; }
+  #siteHeader .theme-toggle, #siteHeader .cp-open{ width:44px; height:44px; }
+  #siteHeader .nav-toggle{
+    width:44px; height:44px; padding:0; margin-right:-6px;
+    align-items:center; justify-content:center; gap:5px; border-radius:50%;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #siteHeader .nav-toggle:active{ background:color-mix(in srgb, var(--ink) 8%, transparent); }
+  #siteHeader .nav-toggle:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+
+  /* slide-in menu: comfortable rows, scrolls on short screens, respects the notch */
+  nav.links#navLinks{
+    height:100vh; height:100dvh; overflow-y:auto; overscroll-behavior:contain;
+    padding-top:84px; padding-bottom:max(34px, env(safe-area-inset-bottom, 0px) + 20px); gap:4px;
+  }
+  #siteHeader nav.links a{ min-height:48px; }
+  #siteHeader nav.links a.nav-cta{ margin-top:14px; min-height:50px; padding-left:22px !important; padding-right:24px !important; }
+  #siteHeader nav.links .nav-close{ min-height:44px; }
+  #siteHeader .nav-dd .dd-toggle{ width:44px; height:44px; }
+  #siteHeader nav.links .dd-menu a{ min-height:46px; display:flex; align-items:center; padding:0; }
+
+  /* hero: bigger social links */
+  #home .hero-links{ gap:0 10px; margin-top:20px; }
+  #home .hero-links a{ min-height:44px; padding:12px 8px; display:inline-flex; align-items:center; }
+
+  /* footer links */
+  .footer-nav{ gap:0 6px; }
+  .footer-nav a{ display:inline-flex; align-items:center; min-height:44px; padding:0 8px; }
+  .footer-row .logo{ min-height:44px; display:inline-flex; align-items:center; }
+
+  /* text links: enlarge the tap area without moving the design */
+  .rv-link, .cap-link, .work-link, .cta-section .email-link, .cs-crumb,
+  .hire-line a, .rs-facts a{ position:relative; }
+  .rv-link::before, .svc-card .cap-link::before, .work-link::before, .cta-section .email-link::before,
+  .cs-crumb::before, .hire-line a::before, .rs-facts a::before{
+    content:""; position:absolute; left:-8px; right:-8px; top:50%; height:48px; transform:translateY(-50%);
+  }
+  .cs-crumb{ margin-bottom:14px; }
+  .cs-nextlink{ min-height:48px; justify-content:center; }
+
+  /* buttons that were a few pixels short */
+  .bk-open, .bk-visit{ min-height:46px; }
+  .pf-btn, .gl-copy .pf-btn{ min-height:46px; }
+  .cs-has-live .cs-live{ min-height:46px; }
+
+  /* tiny labels: nothing below 12px */
+  .hs-tag, .bk-cap, .pf-count, .file-tag, .cs-label, .cs-nextlink small,
+  .rs-facts dt, .rs-copy small, .rs-h>h2 small{ font-size:.75rem; }
+}
+
+@media (max-width:860px){ #siteHeader{ padding-top:14px; padding-bottom:14px; } .bk-dots button{ min-height:44px; } }
+
+/* tap-to-home mark in the header (phones, inner pages only) */
+#siteHeader .hd-logo{ display:none; }
+@media (max-width:860px){
+  #siteHeader{ justify-content:space-between; }
+  #siteHeader .hd-logo{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-right:auto; padding-right:8px;
+    font:700 1rem/1 var(--ff-display,'Bricolage Grotesque',sans-serif); letter-spacing:-.01em; color:var(--ink); text-decoration:none; white-space:nowrap; flex:none;
+  }
+  #siteHeader .hd-logo .dot{ width:8px; height:8px; border-radius:50%; background:var(--blue); display:inline-block; }
+  #siteHeader .hd-logo:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; border-radius:8px; }
+}
+
+/* project browser carousel (01 02 03 ...) must fit 320px: arrows + shrinking number keys */
+@media (max-width:760px){
+  .bk-ctrl{ width:100%; flex-wrap:nowrap; gap:8px; justify-content:space-between; }
+  .bk-arrow{ flex:none; width:44px; height:44px; }
+  .bk-dots{ flex:1 1 auto; min-width:0; gap:4px; justify-content:center; }
+  .bk-dots button{ flex:1 1 0; min-width:0; max-width:46px; width:auto; height:44px; padding:0; }
+  .bk-dots button[aria-current="true"]{ min-width:0; flex-grow:1.35; max-width:56px; }
+}
+@media (max-width:520px){
+  .bk-ctrl{ flex-wrap:wrap; justify-content:center; gap:10px 14px; }
+  .bk-ctrl .bk-arrow{ order:1; }
+  .bk-dots{ order:2; flex:1 1 100%; max-width:100%; gap:6px; }
+  .bk-dots button{ max-width:none; }
+  .bk-dots button[aria-current="true"]{ max-width:none; }
+}
+
+/* phones in landscape: keep the sticky header slim so content has room */
+@media (max-height:480px) and (orientation:landscape){
+  #siteHeader{ padding-top:8px !important; padding-bottom:8px !important; }
+  nav.links#navLinks{ padding-top:64px; }
+}

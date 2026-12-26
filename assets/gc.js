@@ -126,6 +126,12 @@ var CHEV = '<svg class="dd-chev" viewBox="0 0 24 24" width="12" height="12" fill
 function initTopNav(){
   var header = $('siteHeader'), nav = $('navLinks'); if(!header || !nav || header.getAttribute('data-gcnav')) return;
   header.setAttribute('data-gcnav', '1');
+  /* phones: a small tap-to-home mark on inner pages (hidden on desktop by CSS; the home hero already names me) */
+  if(!doc.getElementById('home') && !header.querySelector('.hd-logo')){
+    var hl = el('a', 'hd-logo'); hl.href = '/'; hl.setAttribute('aria-label', 'Grey Creatives, home');
+    hl.innerHTML = '<span class="dot" aria-hidden="true"></span>Grey Creatives';
+    header.insertBefore(hl, header.firstChild);
+  }
   var links = [];
   nav.querySelectorAll(':scope > a, :scope > .nav-dd > a.nav-parent').forEach(function(a){
     var cta = a.classList.contains('nav-cta'), parent = a.classList.contains('nav-parent'), label = a.textContent.replace(/\s+/g, ' ').trim(), key = label.toLowerCase(), meta = TIPS[key] || ['work', ''];
